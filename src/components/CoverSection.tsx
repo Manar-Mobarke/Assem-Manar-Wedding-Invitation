@@ -1,3 +1,5 @@
+"use client";
+
 function CornerOrnament({ className }: { className: string }) {
   return (
     <svg className={className} viewBox="0 0 64 64" fill="none" aria-hidden="true">
@@ -33,7 +35,7 @@ function FloralSpray({ mirrored = false }: { mirrored?: boolean }) {
 
   return (
     <svg
-      className={`${mirrored ? "floral-sway-left left-0" : "floral-sway-right right-0"} pointer-events-none absolute top-0 w-28 h-28 z-0 opacity-90`}
+      className={`${mirrored ? "floral-sway-left left-0" : "floral-sway-right right-0"} pointer-events-none absolute top-0 w-24 h-24 sm:w-28 sm:h-28 z-0 opacity-90`}
       viewBox="0 0 120 120"
       fill="none"
       aria-hidden="true"
@@ -43,51 +45,56 @@ function FloralSpray({ mirrored = false }: { mirrored?: boolean }) {
   );
 }
 
-export function CoverSection() {
+interface CoverSectionProps {
+  onOpen: () => void;
+}
+
+export function CoverSection({ onOpen }: CoverSectionProps) {
   return (
-    <section id="cover" className="relative z-10 min-h-screen w-full box-border p-gutter-md flex flex-col">
-      <div className="relative flex-1 w-full min-w-0 border border-outline/50 rounded-lg p-gutter-xs flex flex-col">
-        <div className="relative flex-1 w-full min-w-0 border border-outline-variant rounded-md flex flex-col items-center justify-between overflow-hidden px-gutter-md py-gutter-lg text-center gap-gutter-md">
-          <CornerOrnament className="pointer-events-none absolute top-3 right-3 w-12 h-12 text-outline" />
-          <CornerOrnament className="pointer-events-none absolute top-3 left-3 w-12 h-12 text-outline -scale-x-100" />
-          <CornerOrnament className="pointer-events-none absolute bottom-3 right-3 w-12 h-12 text-outline -scale-y-100" />
-          <CornerOrnament className="pointer-events-none absolute bottom-3 left-3 w-12 h-12 text-outline -scale-x-100 -scale-y-100" />
+    <section id="cover" className="relative z-10 h-[100dvh] w-full box-border p-3 sm:p-gutter-md flex flex-col overflow-hidden">
+      <div className="relative flex-1 w-full min-h-0 min-w-0 border border-outline/50 rounded-lg p-gutter-xs flex flex-col">
+        <div className="relative flex-1 w-full min-h-0 min-w-0 border border-outline-variant rounded-md flex flex-col items-center justify-between overflow-hidden px-gutter-md py-4 sm:py-gutter-md text-center gap-2 sm:gap-gutter-sm">
+          <CornerOrnament className="pointer-events-none absolute top-2.5 right-2.5 w-10 h-10 sm:w-12 sm:h-12 text-outline" />
+          <CornerOrnament className="pointer-events-none absolute top-2.5 left-2.5 w-10 h-10 sm:w-12 sm:h-12 text-outline -scale-x-100" />
+          <CornerOrnament className="pointer-events-none absolute bottom-2.5 right-2.5 w-10 h-10 sm:w-12 sm:h-12 text-outline -scale-y-100" />
+          <CornerOrnament className="pointer-events-none absolute bottom-2.5 left-2.5 w-10 h-10 sm:w-12 sm:h-12 text-outline -scale-x-100 -scale-y-100" />
 
           <FloralSpray />
           <FloralSpray mirrored />
 
-          <div className="relative z-10 w-full flex flex-col items-center gap-gutter-xs pt-gutter-sm">
-            <svg className="w-12 h-8 text-outline" viewBox="0 0 56 36" fill="none" aria-hidden="true">
+          <div className="relative z-10 w-full flex flex-col items-center gap-1 pt-1 shrink-0">
+            <svg className="w-10 h-7 sm:w-12 sm:h-8 text-outline" viewBox="0 0 56 36" fill="none" aria-hidden="true">
               <circle cx="21" cy="18" r="11" stroke="currentColor" strokeWidth="1.25" />
               <circle cx="35" cy="18" r="11" stroke="currentColor" strokeWidth="1.25" />
             </svg>
-            <span className="font-label text-label-lg text-on-surface-muted tracking-wide">
+            <span className="font-label text-label-md sm:text-label-lg text-on-surface-muted tracking-wide">
               دعوة زفاف
             </span>
-            <h1 className="font-couple text-couple-lg-mobile md:text-couple-lg text-on-surface text-balance">
+            <h1 className="font-couple text-couple-lg-mobile md:text-couple-lg text-on-surface text-balance leading-tight">
               عاصم و منار
             </h1>
-            <div className="w-12 h-px bg-outline-variant" aria-hidden="true" />
+            <div className="w-12 h-px bg-outline-variant mt-1" aria-hidden="true" />
           </div>
 
-          <div className="relative z-10 w-full min-w-0 flex items-center justify-center my-auto py-gutter-sm">
+          <div className="relative z-10 w-full min-h-0 flex-1 flex items-center justify-center py-1">
             <img
-              src="/assets/couple.png"
+              src="/assets/couple-windows.jpg"
               alt="عاصم ومنار"
-              className="w-64 max-w-full h-auto object-contain rounded-md mix-blend-multiply"
+              className="max-h-full w-auto max-w-[240px] sm:max-w-[260px] object-contain rounded-md mix-blend-multiply"
             />
           </div>
 
-          <div className="relative z-10 pb-gutter-sm">
-            <a
-              href="#verse"
-              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg border border-outline transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface"
+          <div className="relative z-10 pb-1 shrink-0">
+            <button
+              type="button"
+              onClick={onOpen}
+              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 sm:py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg border border-outline transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface"
             >
               <span>افتح الدعوة</span>
               <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 9l6 6 6-6" />
               </svg>
-            </a>
+            </button>
           </div>
         </div>
       </div>
