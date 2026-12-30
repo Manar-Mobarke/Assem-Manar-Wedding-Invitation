@@ -10,8 +10,10 @@ export function RsvpForm() {
   const [guests, setGuests] = useState(0);
   const [message, setMessage] = useState("");
   const [nameError, setNameError] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const trimmed = name.trim();
     if (!trimmed) {
@@ -19,23 +21,41 @@ export function RsvpForm() {
       return;
     }
     setNameError(false);
+    setSubmitError("");
+    setIsSubmitting(true);
+
+    const payload = {
+      name: trimmed,
+      attending,
+      guests: attending ? guests : 0,
+      message: message.trim(),
+    };
 
     try {
-      localStorage.setItem(
-        "wedding_rsvp_latest",
-        JSON.stringify({
-          name: trimmed,
-          attending,
-          guests: attending ? guests : 0,
-          message: message.trim(),
-          submittedAt: new Date().toISOString(),
-        })
-      );
-    } catch {
-      // Ignore storage errors in private browsing
-    }
+      const res = await fetch("/api/rsvp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
 
-    router.push("/thank-you");
+      if (!res.ok) {
+        throw new Error("Failed to submit RSVP");
+      }
+
+      try {
+        localStorage.setItem(
+          "wedding_rsvp_latest",
+          JSON.stringify({ ...payload, submittedAt: new Date().toISOString() })
+        );
+      } catch {
+        // Ignore storage errors in private browsing
+      }
+
+      router.push("/thank-you");
+    } catch {
+      setSubmitError("حدث خطأ أثناء إرسال ردك، يرجى المحاولة مرة أخرى.");
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -64,13 +84,14 @@ export function RsvpForm() {
             name="name"
             type="text"
             required
+            disabled={isSubmitting}
             value={name}
             onChange={(e) => {
               setName(e.target.value);
               if (nameError && e.target.value.trim()) setNameError(false);
             }}
             placeholder="الاسم"
-            className="w-full rounded-lg border border-outline-variant bg-surface-elevated px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-muted/60 focus:border-outline focus:outline-none focus:ring-1 focus:ring-outline"
+            className="w-full rounded-lg border border-outline-variant bg-surface-elevated px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-muted/60 focus:border-outline focus:outline-none focus:ring-1 focus:ring-outline disabled:opacity-60"
           />
           {nameError && (
             <span className="font-label text-label-sm text-red-700">
@@ -82,6 +103,7 @@ export function RsvpForm() {
         <div className="grid grid-cols-2 gap-gutter-sm">
           <button
             type="button"
+            disabled={isSubmitting}
             onClick={() => setAttending(true)}
             className={`rounded-lg border px-gutter-sm py-gutter-md font-label text-label-md text-center transition-colors duration-state-change ${
               attending
@@ -93,6 +115,7 @@ export function RsvpForm() {
           </button>
           <button
             type="button"
+            disabled={isSubmitting}
             onClick={() => setAttending(false)}
             className={`rounded-lg border px-gutter-sm py-gutter-md font-label text-label-md text-center transition-colors duration-state-change ${
               !attending
@@ -113,6 +136,7 @@ export function RsvpForm() {
           <div className="flex items-center gap-gutter-md">
             <button
               type="button"
+              disabled={isSubmitting}
               onClick={() => setGuests((g) => Math.min(10, g + 1))}
               aria-label="زيادة عدد المرافقين"
               className="w-8 h-8 rounded-full bg-surface-card text-on-surface font-title text-title-md flex items-center justify-center hover:bg-outline-variant transition-colors"
@@ -124,6 +148,7 @@ export function RsvpForm() {
             </span>
             <button
               type="button"
+              disabled={isSubmitting}
               onClick={() => setGuests((g) => Math.max(0, g - 1))}
               aria-label="إنقاص عدد المرافقين"
               className="w-8 h-8 rounded-full bg-surface-card text-on-surface font-title text-title-md flex items-center justify-center hover:bg-outline-variant transition-colors"
@@ -141,18 +166,26 @@ export function RsvpForm() {
             id="guest-message"
             name="message"
             rows={3}
+            disabled={isSubmitting}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="كلمة للعروسين"
-            className="w-full rounded-lg border border-outline-variant bg-surface-elevated px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-muted/60 focus:border-outline focus:outline-none focus:ring-1 focus:ring-outline"
+            className="w-full rounded-lg border border-outline-variant bg-surface-elevated px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-muted/60 focus:border-outline focus:outline-none focus:ring-1 focus:ring-outline disabled:opacity-60"
           />
         </div>
 
+        {submitError && (
+          <p className="font-label text-label-sm text-red-700 text-center">
+            {submitError}
+          </p>
+        )}
+
         <button
           type="submit"
-          className="w-full mt-gutter-xs inline-flex items-center justify-center px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg border border-outline transition-opacity duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface"
+          disabled={isSubmitting}
+          className="w-full mt-gutter-xs inline-flex items-center justify-center px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg border border-outline transition-opacity duration-state-change hover:opacity-90 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface"
         >
-          إرسال
+          {isSubmitting ? "جاري الإرسال..." : "إرسال"}
         </button>
       </form>
     </section>
