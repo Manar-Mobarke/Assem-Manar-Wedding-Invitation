@@ -1,0 +1,96 @@
+function CornerOrnament({ className }: { className: string }) {
+  return (
+    <svg className={className} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <path d="M58 6H34C24 6 18 12 18 20C18 25 22 28 26 26C29 24.5 29 20 26 19C23 18 21 20 22 22" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" />
+      <path d="M58 6V30C58 40 52 46 44 46C39 46 36 42 38 38C39.5 35 44 35 45 38C46 41 44 43 42 42" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" />
+      <path d="M58 6L46 18" stroke="currentColor" strokeWidth="1" strokeLinecap="round" opacity="0.7" />
+      <circle cx="44" cy="20" r="2" stroke="currentColor" strokeWidth="1.1" />
+    </svg>
+  );
+}
+
+function FloralSpray({ mirrored = false }: { mirrored?: boolean }) {
+  const spray = (
+    <>
+      <path d="M116 4C94 12 76 28 58 50" stroke="#7E9F8E" strokeWidth="1.2" strokeLinecap="round" />
+      <path d="M116 14C96 28 84 48 76 74" stroke="#7E9F8E" strokeWidth="1.1" strokeLinecap="round" />
+      <ellipse cx="92" cy="18" rx="9" ry="5.5" transform="rotate(-25 92 18)" fill="#B6D0C4" fillOpacity="0.75" stroke="#7E9F8E" strokeWidth="0.7" />
+      <ellipse cx="76" cy="30" rx="8.5" ry="5.2" transform="rotate(-40 76 30)" fill="#9EBFAE" fillOpacity="0.75" stroke="#7E9F8E" strokeWidth="0.7" />
+      <ellipse cx="64" cy="46" rx="7.5" ry="4.5" transform="rotate(-55 64 46)" fill="#B6D0C4" fillOpacity="0.75" stroke="#7E9F8E" strokeWidth="0.7" />
+      <ellipse cx="102" cy="34" rx="8" ry="5" transform="rotate(20 102 34)" fill="#C9DED4" fillOpacity="0.75" stroke="#7E9F8E" strokeWidth="0.7" />
+      <ellipse cx="90" cy="52" rx="7.5" ry="4.8" transform="rotate(15 90 52)" fill="#9EBFAE" fillOpacity="0.75" stroke="#7E9F8E" strokeWidth="0.7" />
+      <ellipse cx="80" cy="68" rx="6.5" ry="4" transform="rotate(10 80 68)" fill="#B6D0C4" fillOpacity="0.7" stroke="#7E9F8E" strokeWidth="0.7" />
+      <g transform="translate(104, 14)">
+        <circle cx="0" cy="0" r="8" fill="#FAF6EE" stroke="#CBBFA8" strokeWidth="0.8" />
+        <path d="M-4 -1C-2 -4 3 -4 4 0C4 3 0 5 -3 3C-5 1 -3 -2 0 -1" stroke="#B8A98E" strokeWidth="0.9" fill="none" />
+      </g>
+      <g transform="translate(94, 24)">
+        <circle cx="0" cy="0" r="6" fill="#FDFBF7" stroke="#CBBFA8" strokeWidth="0.7" />
+        <path d="M-3 -1C-1 -3 2 -3 3 0C3 2 0 3 -2 2" stroke="#B8A98E" strokeWidth="0.8" fill="none" />
+      </g>
+    </>
+  );
+
+  return (
+    <svg
+      className={`${mirrored ? "floral-sway-left left-0" : "floral-sway-right right-0"} pointer-events-none absolute top-0 w-28 h-28 z-0 opacity-90`}
+      viewBox="0 0 120 120"
+      fill="none"
+      aria-hidden="true"
+    >
+      {mirrored ? <g transform="translate(120, 0) scale(-1, 1)">{spray}</g> : spray}
+    </svg>
+  );
+}
+
+export function CoverSection() {
+  return (
+    <section id="cover" className="relative z-10 min-h-screen w-full box-border p-gutter-md flex flex-col">
+      <div className="relative flex-1 w-full min-w-0 border border-outline/50 rounded-lg p-gutter-xs flex flex-col">
+        <div className="relative flex-1 w-full min-w-0 border border-outline-variant rounded-md flex flex-col items-center justify-between overflow-hidden px-gutter-md py-gutter-lg text-center gap-gutter-md">
+          <CornerOrnament className="pointer-events-none absolute top-3 right-3 w-12 h-12 text-outline" />
+          <CornerOrnament className="pointer-events-none absolute top-3 left-3 w-12 h-12 text-outline -scale-x-100" />
+          <CornerOrnament className="pointer-events-none absolute bottom-3 right-3 w-12 h-12 text-outline -scale-y-100" />
+          <CornerOrnament className="pointer-events-none absolute bottom-3 left-3 w-12 h-12 text-outline -scale-x-100 -scale-y-100" />
+
+          <FloralSpray />
+          <FloralSpray mirrored />
+
+          <div className="relative z-10 w-full flex flex-col items-center gap-gutter-xs pt-gutter-sm">
+            <svg className="w-12 h-8 text-outline" viewBox="0 0 56 36" fill="none" aria-hidden="true">
+              <circle cx="21" cy="18" r="11" stroke="currentColor" strokeWidth="1.25" />
+              <circle cx="35" cy="18" r="11" stroke="currentColor" strokeWidth="1.25" />
+            </svg>
+            <span className="font-label text-label-lg text-on-surface-muted tracking-wide">
+              دعوة زفاف
+            </span>
+            <h1 className="font-couple text-couple-lg-mobile md:text-couple-lg text-on-surface text-balance">
+              عاصم و منار
+            </h1>
+            <div className="w-12 h-px bg-outline-variant" aria-hidden="true" />
+          </div>
+
+          <div className="relative z-10 w-full min-w-0 flex items-center justify-center my-auto py-gutter-sm">
+            <img
+              src="/assets/couple.png"
+              alt="عاصم ومنار"
+              className="w-64 max-w-full h-auto object-contain rounded-md mix-blend-multiply"
+            />
+          </div>
+
+          <div className="relative z-10 pb-gutter-sm">
+            <a
+              href="#verse"
+              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg border border-outline transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface"
+            >
+              <span>افتح الدعوة</span>
+              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 9l6 6 6-6" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

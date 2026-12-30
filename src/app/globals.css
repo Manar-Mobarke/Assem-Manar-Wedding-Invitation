@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes gentleSwayRight {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes gentleSwayLeft {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes warmTwinkle {
+  0%, 100% {
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.floral-sway-right {
+  transform-origin: top right;
+  animation: gentleSwayRight 5s ease-in-out infinite;
+}
+
+.floral-sway-left {
+  transform-origin: top left;
+  animation: gentleSwayLeft 5.5s ease-in-out infinite;
+}
+
+.bulb-twinkle-a {
+  animation: warmTwinkle 2.8s ease-in-out infinite;
+}
+
+.bulb-twinkle-b {
+  animation: warmTwinkle 3.2s ease-in-out 1.4s infinite;
+}
+
+.scratch-canvas {
+  touch-action: none;
+  cursor: crosshair;
+  transition: opacity 400ms ease-out;
+}
+
+.scratch-canvas.revealed {
+  opacity: 0;
+  pointer-events: none;
+}
