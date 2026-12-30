@@ -78,7 +78,7 @@ export function CoverSection({ onOpen }: CoverSectionProps) {
 
           <div className="relative z-10 w-full min-h-0 flex-1 flex items-center justify-center py-1">
             <img
-              src="/assets/couple-windows.jpg"
+              src="/assets/couple.png"
               alt="عاصم ومنار"
               className="max-h-full w-auto max-w-[240px] sm:max-w-[260px] object-contain rounded-md mix-blend-multiply"
             />
