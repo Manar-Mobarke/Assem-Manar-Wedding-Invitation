@@ -115,12 +115,84 @@ function ScratchCircle({ value, label, ariaLabel, hasSparkle = false, onReveal }
   );
 }
 
+const SPARKLE_COLORS = ["#3F72AF", "#B8C7DF", "#FDE68A", "#FAF6EE", "#8A9BB5"];
+
 export function ScratchReveal() {
   const [revealedCount, setRevealedCount] = useState(0);
+  const confettiCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const celebratedRef = useRef(false);
+
   const handleReveal = () => setRevealedCount((c) => c + 1);
+
+  useEffect(() => {
+    if (revealedCount < 3 || celebratedRef.current) return;
+    celebratedRef.current = true;
+
+    const canvas = confettiCanvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const w = canvas.width;
+    const h = canvas.height;
+    const particles = Array.from({ length: 42 }, () => {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 1.5 + Math.random() * 4.5;
+      return {
+        x: w / 2,
+        y: h / 2,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 1.5,
+        size: 3 + Math.random() * 4,
+        color: SPARKLE_COLORS[Math.floor(Math.random() * SPARKLE_COLORS.length)],
+        alpha: 1,
+        rotation: Math.random() * Math.PI,
+      };
+    });
+
+    let frameId = 0;
+    const tick = () => {
+      ctx.clearRect(0, 0, w, h);
+      let alive = false;
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.08;
+        p.alpha -= 0.015;
+        if (p.alpha > 0) {
+          alive = true;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rotation);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+      if (alive) {
+        frameId = requestAnimationFrame(tick);
+      } else {
+        ctx.clearRect(0, 0, w, h);
+      }
+    };
+
+    frameId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frameId);
+  }, [revealedCount]);
 
   return (
     <section id="scratch-section" className="relative z-10 w-full px-page-margin py-gutter-md flex flex-col items-center text-center gap-gutter-lg">
+      <canvas
+        ref={confettiCanvasRef}
+        width={400}
+        height={240}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 w-full h-full z-20"
+      />
+
       <h2 className="font-headline text-headline-lg text-on-surface">
         اخدش لتكتشف موعدنا
       </h2>
