@@ -48,7 +48,7 @@ export function VenueSection() {
           الجمعة 12 مارس 2027
         </p>
         <p className="font-body text-body-md text-on-surface-muted">
-          الساعة: --:--
+          الساعة: 07:00
         </p>
         <h2 className="font-headline text-headline-md text-on-surface">
           قاعة مالديفيا
