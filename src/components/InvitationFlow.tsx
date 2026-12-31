@@ -11,8 +11,8 @@ import { RsvpForm } from "@/components/RsvpForm";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 
 const TRACKS = [
-  encodeURI("/المقطع_الأول_01-02_إلى_01-33.mp3"),
-  encodeURI("/المقطع_الثاني_01-33_إلى_01-58.mp3"),
+  encodeURI("/الinvitation.mp3_الأول_01-02_إلى_01-33.mp3"),
+  encodeURI("/الinvitation.mp3_الثاني_01-33_إلى_01-58.mp3"),
 ];
 
 export function InvitationFlow() {
