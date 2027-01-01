@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 function CornerOrnament({ className }: { className: string }) {
   return (
@@ -37,7 +37,7 @@ function FloralSpray({ mirrored = false }: { mirrored?: boolean }) {
 
   return (
     <svg
-      className={`${mirrored ? "floral-sway-left left-0" : "floral-sway-right right-0"} pointer-events-none absolute top-0 w-24 h-24 sm:w-28 sm:h-28 z-0 opacity-90`}
+      className={`${mirrored ? "floral-sway-left left-0" : "floral-sway-right right-0"} pointer-events-none absolute top-0 w-36 h-36 sm:w-44 sm:h-44 z-0 opacity-95`}
       viewBox="0 0 120 120"
       fill="none"
       aria-hidden="true"
@@ -72,22 +72,117 @@ function Butterfly({ className, color = "#3F72AF" }: { className: string; color?
   );
 }
 
+/* Exact shutter overlay mapped directly onto each original painted window in /assets/couple.png (448x600) */
+function WindowShutters({
+  left,
+  top,
+  width,
+  height,
+  open,
+}: {
+  left: string;
+  top: string;
+  width: string;
+  height: string;
+  open: boolean;
+}) {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute z-20"
+      style={{ left, top, width, height, perspective: "750px" }}
+    >
+      {/* Soft inner shadow that gently lifts as shutters glide open */}
+      <div
+        className="absolute inset-0 bg-[#112D4E]"
+        style={{
+          opacity: open ? 0 : 0.22,
+          transition: "opacity 1600ms cubic-bezier(0.32, 0.04, 0.16, 1) 250ms",
+        }}
+      />
+
+      {/* Left shutter leaf — glides open smoothly and dissolves gently before edge-on */}
+      <div
+        className="absolute inset-y-0 left-0 w-1/2 border-r border-[#8A9BB5]/70 bg-gradient-to-br from-[#E4EAF5] via-[#CFD9EB] to-[#B8C7DF] shadow-[inset_0_1px_0_rgba(255,255,255,0.7),2px_0_8px_rgba(17,45,78,0.12)]"
+        style={{
+          transformOrigin: "left center",
+          transform: open ? "rotateY(-88deg)" : "rotateY(0deg)",
+          opacity: open ? 0 : 1,
+          willChange: "transform, opacity",
+          transition:
+            "transform 2200ms cubic-bezier(0.32, 0.04, 0.16, 1), opacity 700ms ease-out 1350ms",
+        }}
+      >
+        <div className="w-[calc(100%-6px)] h-[calc(100%-6px)] m-[3px] border border-[#9BB0CC]/70 flex flex-col items-end justify-center gap-2 pr-1">
+          <span className="w-full h-px bg-[#9BB0CC]/45" />
+          <span className="w-1 h-3 rounded-full bg-[#6E84A5]/70 shadow-sm" />
+          <span className="w-full h-px bg-[#9BB0CC]/45" />
+        </div>
+      </div>
+
+      {/* Right shutter leaf — glides open smoothly and dissolves gently before edge-on */}
+      <div
+        className="absolute inset-y-0 right-0 w-1/2 border-l border-[#8A9BB5]/70 bg-gradient-to-bl from-[#E4EAF5] via-[#CFD9EB] to-[#B8C7DF] shadow-[inset_0_1px_0_rgba(255,255,255,0.7),-2px_0_8px_rgba(17,45,78,0.12)]"
+        style={{
+          transformOrigin: "right center",
+          transform: open ? "rotateY(88deg)" : "rotateY(0deg)",
+          opacity: open ? 0 : 1,
+          willChange: "transform, opacity",
+          transition:
+            "transform 2200ms cubic-bezier(0.32, 0.04, 0.16, 1), opacity 700ms ease-out 1350ms",
+        }}
+      >
+        <div className="w-[calc(100%-6px)] h-[calc(100%-6px)] m-[3px] border border-[#9BB0CC]/70 flex flex-col items-start justify-center gap-2 pl-1">
+          <span className="w-full h-px bg-[#9BB0CC]/45" />
+          <span className="w-1 h-3 rounded-full bg-[#6E84A5]/70 shadow-sm" />
+          <span className="w-full h-px bg-[#9BB0CC]/45" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 interface CoverSectionProps {
   onOpen: () => void;
 }
 
 export function CoverSection({ onOpen }: CoverSectionProps) {
+  const [imageReady, setImageReady] = useState(false);
   const [windowOpen, setWindowOpen] = useState(false);
+  const imgRef = useRef<HTMLImageElement | null>(null);
 
   useEffect(() => {
-    const timer = setTimeout(() => setWindowOpen(true), 220);
-    return () => clearTimeout(timer);
+    if (imgRef.current?.complete) {
+      setImageReady(true);
+    }
+    // Safety fallback so shutters always open even if load event is missed
+    const fallback = setTimeout(() => setImageReady(true), 900);
+    return () => clearTimeout(fallback);
   }, []);
+
+  useEffect(() => {
+    if (!imageReady) return;
+    let raf1 = 0;
+    let raf2 = 0;
+    const timer = setTimeout(() => {
+      raf1 = requestAnimationFrame(() => {
+        raf2 = requestAnimationFrame(() => {
+          setWindowOpen(true);
+        });
+      });
+    }, 450);
+
+    return () => {
+      clearTimeout(timer);
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+    };
+  }, [imageReady]);
 
   return (
     <section id="cover" className="relative z-10 h-[100dvh] w-full box-border p-3 sm:p-gutter-md flex flex-col overflow-hidden">
-      <div className="relative flex-1 w-full min-h-0 min-w-0 border border-outline/50 rounded-lg p-gutter-xs flex flex-col">
-        <div className="relative flex-1 w-full min-h-0 min-w-0 border border-outline-variant rounded-md flex flex-col items-center justify-between overflow-hidden px-gutter-md py-4 sm:py-gutter-md text-center gap-2 sm:gap-gutter-sm">
+      <div className="relative flex-1 w-full min-h-0 min-w-0 border border-outline/50 rounded-lg p-gutter-xs flex flex-col shadow-[0_8px_30px_rgba(17,45,78,0.05)]">
+        <div className="relative flex-1 w-full min-h-0 min-w-0 border border-outline-variant rounded-md bg-surface/65 backdrop-blur-[1px] flex flex-col items-center justify-between overflow-hidden px-gutter-md py-4 sm:py-gutter-md text-center gap-2 sm:gap-gutter-sm">
           <CornerOrnament className="pointer-events-none absolute top-2.5 right-2.5 w-10 h-10 sm:w-12 sm:h-12 text-outline" />
           <CornerOrnament className="pointer-events-none absolute top-2.5 left-2.5 w-10 h-10 sm:w-12 sm:h-12 text-outline -scale-x-100" />
           <CornerOrnament className="pointer-events-none absolute bottom-2.5 right-2.5 w-10 h-10 sm:w-12 sm:h-12 text-outline -scale-y-100" />
@@ -104,80 +199,56 @@ export function CoverSection({ onOpen }: CoverSectionProps) {
             <span className="font-label text-label-md sm:text-label-lg text-on-surface-muted tracking-wide">
               دعوة زفاف
             </span>
-            <h1 className="font-couple text-couple-lg-mobile md:text-couple-lg text-on-surface text-balance leading-tight">
+            <h1 className="font-couple text-couple-lg-mobile md:text-couple-lg text-on-surface text-balance leading-tight drop-shadow-[0_1px_1px_rgba(17,45,78,0.06)]">
               عاصم و منار
             </h1>
             <div className="w-12 h-px bg-outline-variant mt-1" aria-hidden="true" />
           </div>
 
-          {/* Animated Arched Window + Emerging Bride & Groom + Fluttering Butterflies */}
-          <div className="relative z-10 w-full min-h-0 flex-1 flex items-center justify-center py-1">
-            <div
-              className="relative h-full max-h-[280px] sm:max-h-[310px] aspect-[4/5] flex items-center justify-center"
-              style={{ perspective: "900px" }}
-            >
-              {/* Outer Arch Window Frame */}
-              <div className="relative w-full h-full rounded-t-full rounded-b-xl border border-outline-variant/80 bg-surface-card/35 overflow-hidden flex items-center justify-center p-2 shadow-inner">
-                {/* Couple emerging smoothly as window opens */}
-                <div
-                  className={`relative z-10 w-full h-full flex items-center justify-center transition-all duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] delay-300 ${
-                    windowOpen
-                      ? "opacity-100 scale-100 translate-y-0"
-                      : "opacity-0 scale-75 translate-y-5"
-                  }`}
-                >
-                  <img
-                    src="/assets/couple.png"
-                    alt="عاصم ومنار"
-                    className="couple-float max-h-full w-auto max-w-full object-contain rounded-md mix-blend-multiply"
-                  />
-                </div>
+          {/* Original couple.png windows directly animated with silky-smooth shutters & butterflies */}
+          <div className="relative z-10 w-full min-h-0 flex-1 flex items-center justify-center overflow-visible">
+            <div className="relative h-full max-h-[440px] max-w-full aspect-[448/600] flex items-center justify-center">
+              <img
+                ref={imgRef}
+                src="/assets/couple.png"
+                alt="عاصم ومنار"
+                onLoad={() => setImageReady(true)}
+                className="w-full h-full object-fill select-none pointer-events-none"
+                draggable={false}
+              />
 
-                {/* Left Window Shutter */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-y-0 left-0 w-1/2 z-20 rounded-tl-full border-r border-outline/40 bg-gradient-to-br from-surface-card via-foil-light to-surface-card/95 transition-all duration-[1300ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
-                  style={{
-                    transformOrigin: "left center",
-                    transform: windowOpen ? "rotateY(-108deg)" : "rotateY(0deg)",
-                    opacity: windowOpen ? 0 : 1,
-                  }}
-                >
-                  <div className="w-full h-full border border-outline-variant/60 rounded-tl-full m-1 flex items-center justify-end pr-2">
-                    <span className="w-1.5 h-5 rounded-full bg-outline/40" />
-                  </div>
-                </div>
+              {/* Shutters directly inside the original left window (groom) */}
+              <WindowShutters
+                left="18.8%"
+                top="32.8%"
+                width="24.1%"
+                height="29.8%"
+                open={windowOpen}
+              />
 
-                {/* Right Window Shutter */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-y-0 right-0 w-1/2 z-20 rounded-tr-full border-l border-outline/40 bg-gradient-to-bl from-surface-card via-foil-light to-surface-card/95 transition-all duration-[1300ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
-                  style={{
-                    transformOrigin: "right center",
-                    transform: windowOpen ? "rotateY(108deg)" : "rotateY(0deg)",
-                    opacity: windowOpen ? 0 : 1,
-                  }}
-                >
-                  <div className="w-full h-full border border-outline-variant/60 rounded-tr-full m-1 flex items-center justify-start pl-2">
-                    <span className="w-1.5 h-5 rounded-full bg-outline/40" />
-                  </div>
-                </div>
-              </div>
+              {/* Shutters directly inside the original right window (bride) */}
+              <WindowShutters
+                left="56.9%"
+                top="32.8%"
+                width="24.4%"
+                height="29.8%"
+                open={windowOpen}
+              />
 
-              {/* Moving Butterflies */}
+              {/* Moving butterflies emerging from the original windows */}
               {windowOpen && (
                 <>
                   <Butterfly
                     color="#3F72AF"
-                    className="butterfly-path-a pointer-events-none absolute -top-2 right-1 w-7 h-7 z-30"
+                    className="butterfly-path-a pointer-events-none absolute top-[18%] left-[19%] w-6 h-6 z-30 drop-shadow-[0_2px_4px_rgba(63,114,175,0.2)]"
                   />
                   <Butterfly
                     color="#8A9BB5"
-                    className="butterfly-path-b pointer-events-none absolute top-8 -left-2 w-6 h-6 z-30"
+                    className="butterfly-path-b pointer-events-none absolute top-[28%] left-[47%] w-5 h-5 z-30 drop-shadow-[0_2px_4px_rgba(63,114,175,0.16)]"
                   />
                   <Butterfly
                     color="#3F72AF"
-                    className="butterfly-path-c pointer-events-none absolute bottom-10 -right-2 w-5 h-5 z-30"
+                    className="butterfly-path-c pointer-events-none absolute top-[20%] right-[14%] w-5 h-5 z-30 drop-shadow-[0_2px_4px_rgba(63,114,175,0.2)]"
                   />
                 </>
               )}
@@ -188,10 +259,10 @@ export function CoverSection({ onOpen }: CoverSectionProps) {
             <button
               type="button"
               onClick={onOpen}
-              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 sm:py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg border border-outline transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface"
+              className="group inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 sm:py-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg border border-outline shadow-[0_6px_18px_rgba(63,114,175,0.28)] transition-all duration-state-change ease-state-change hover:opacity-95 hover:shadow-[0_8px_22px_rgba(63,114,175,0.34)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
             >
               <span>افتح الدعوة</span>
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <svg className="w-5 h-5 transition-transform duration-state-change group-hover:translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 9l6 6 6-6" />
               </svg>
             </button>

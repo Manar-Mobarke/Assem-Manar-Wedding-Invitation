@@ -7,45 +7,60 @@ html {
 }
 
 @keyframes gentleSwayRight {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: rotate(0deg);
   }
+
   50% {
     transform: rotate(-3deg);
   }
 }
 
 @keyframes gentleSwayLeft {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: rotate(0deg);
   }
+
   50% {
     transform: rotate(3deg);
   }
 }
 
 @keyframes warmTwinkle {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 0.95;
   }
+
   50% {
     opacity: 0.45;
   }
 }
 
 @keyframes coupleGentleFloat {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0px);
   }
+
   50% {
     transform: translateY(-4px);
   }
 }
 
 @keyframes butterflyFlutter {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: scaleX(1);
   }
+
   50% {
     transform: scaleX(0.35);
   }
@@ -56,16 +71,20 @@ html {
     transform: translate(0px, 16px) rotate(-8deg) scale(0.7);
     opacity: 0;
   }
+
   20% {
     opacity: 0.95;
   }
+
   50% {
     transform: translate(18px, -18px) rotate(6deg) scale(1);
   }
+
   80% {
     transform: translate(-8px, -32px) rotate(-10deg) scale(0.95);
     opacity: 0.9;
   }
+
   100% {
     transform: translate(0px, 16px) rotate(-8deg) scale(0.7);
     opacity: 0;
@@ -77,16 +96,20 @@ html {
     transform: translate(0px, 18px) rotate(10deg) scale(0.65);
     opacity: 0;
   }
+
   25% {
     opacity: 0.95;
   }
+
   55% {
     transform: translate(-20px, -16px) rotate(-8deg) scale(1);
   }
+
   85% {
     transform: translate(10px, -30px) rotate(8deg) scale(0.9);
     opacity: 0.85;
   }
+
   100% {
     transform: translate(0px, 18px) rotate(10deg) scale(0.65);
     opacity: 0;
@@ -98,16 +121,20 @@ html {
     transform: translate(0px, 10px) rotate(-4deg) scale(0.6);
     opacity: 0;
   }
+
   25% {
     opacity: 0.9;
   }
+
   50% {
     transform: translate(12px, -22px) rotate(10deg) scale(0.95);
   }
+
   80% {
     transform: translate(-12px, -28px) rotate(-6deg) scale(0.85);
     opacity: 0.8;
   }
+
   100% {
     transform: translate(0px, 10px) rotate(-4deg) scale(0.6);
     opacity: 0;

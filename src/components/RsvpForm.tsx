@@ -105,11 +105,10 @@ export function RsvpForm() {
             type="button"
             disabled={isSubmitting}
             onClick={() => setAttending(true)}
-            className={`rounded-lg border px-gutter-sm py-gutter-md font-label text-label-md text-center transition-colors duration-state-change ${
-              attending
-                ? "border-outline bg-primary text-on-primary"
-                : "border-outline-variant bg-surface-elevated text-on-surface"
-            }`}
+            className={`rounded-lg border px-gutter-sm py-gutter-md font-label text-label-md text-center transition-colors duration-state-change ${attending
+              ? "border-outline bg-primary text-on-primary"
+              : "border-outline-variant bg-surface-elevated text-on-surface"
+              }`}
           >
             سأحضر بإذن الله
           </button>
@@ -117,20 +116,18 @@ export function RsvpForm() {
             type="button"
             disabled={isSubmitting}
             onClick={() => setAttending(false)}
-            className={`rounded-lg border px-gutter-sm py-gutter-md font-label text-label-md text-center transition-colors duration-state-change ${
-              !attending
-                ? "border-outline bg-primary text-on-primary"
-                : "border-outline-variant bg-surface-elevated text-on-surface"
-            }`}
+            className={`rounded-lg border px-gutter-sm py-gutter-md font-label text-label-md text-center transition-colors duration-state-change ${!attending
+              ? "border-outline bg-primary text-on-primary"
+              : "border-outline-variant bg-surface-elevated text-on-surface"
+              }`}
           >
             للأسف لن أتمكن من الحضور
           </button>
         </div>
 
         <div
-          className={`rounded-lg border border-outline-variant bg-surface-elevated px-gutter-md py-gutter-sm flex items-center justify-between transition-opacity ${
-            attending ? "opacity-100" : "opacity-45 pointer-events-none"
-          }`}
+          className={`rounded-lg border border-outline-variant bg-surface-elevated px-gutter-md py-gutter-sm flex items-center justify-between transition-opacity ${attending ? "opacity-100" : "opacity-45 pointer-events-none"
+            }`}
         >
           <span className="font-label text-label-md text-on-surface">عدد المرافقين</span>
           <div className="flex items-center gap-gutter-md">

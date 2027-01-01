@@ -1,7 +1,7 @@
 export function FloralDivider() {
   return (
     <div className="relative z-10 w-full flex items-center justify-center py-gutter-md" aria-hidden="true">
-      <svg className="w-56 h-8" viewBox="0 0 224 32" fill="none">
+      <svg className="w-72 h-11 sm:w-80 sm:h-12" viewBox="0 0 224 32" fill="none">
         <line x1="8" y1="16" x2="78" y2="16" stroke="#B8C7DF" strokeWidth="1" />
         <line x1="146" y1="16" x2="216" y2="16" stroke="#B8C7DF" strokeWidth="1" />
 
