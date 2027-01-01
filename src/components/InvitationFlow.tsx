@@ -11,8 +11,7 @@ import { RsvpForm } from "@/components/RsvpForm";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 
 const TRACKS = [
-  encodeURI("/invitation.mp3"),
-  encodeURI("/invitation.mp3"),
+  encodeURI("/public/invitationSound.mp3"),
 ];
 
 export function InvitationFlow() {
@@ -67,7 +66,7 @@ export function InvitationFlow() {
       audio.volume = 0.5;
       audio.muted = nextMuted;
       if (!nextMuted && audio.paused && opened) {
-        audio.play().catch(() => {});
+        audio.play().catch(() => { });
       }
     }
   };
