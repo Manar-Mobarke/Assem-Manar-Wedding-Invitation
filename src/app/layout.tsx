@@ -27,8 +27,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ar" dir="rtl" className={`${arefRuqaa.variable} ${tajawal.variable}`}>
-      <body className="bg-surface text-on-surface font-body antialiased selection:bg-accent selection:text-on-primary">
+    <html lang="ar" dir="rtl" suppressHydrationWarning className={`${arefRuqaa.variable} ${tajawal.variable}`}>
+      <body suppressHydrationWarning className="bg-surface text-on-surface font-body antialiased selection:bg-accent selection:text-on-primary">
         {children}
       </body>
     </html>

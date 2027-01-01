@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { CoverSection } from "@/components/CoverSection";
-import { DiamondDivider } from "@/components/DiamondDivider";
+import { FloralDivider } from "@/components/FloralDivider";
 import { VerseSection } from "@/components/VerseSection";
 import { ScratchReveal } from "@/components/ScratchReveal";
 import { CountdownSection } from "@/components/CountdownSection";
@@ -77,6 +77,12 @@ export function InvitationFlow() {
         ref={audioRef}
         src={TRACKS[trackIndex]}
         preload="auto"
+        onCanPlay={() => {
+          if (opened && !muted && audioRef.current?.paused) {
+            audioRef.current.volume = 0.5;
+            audioRef.current.play().catch(() => {});
+          }
+        }}
         onEnded={() => setTrackIndex((i) => (i + 1) % TRACKS.length)}
       />
 
@@ -106,22 +112,23 @@ export function InvitationFlow() {
 
       {opened && (
         <div className="w-full flex flex-col">
-          <DiamondDivider />
+          <FloralDivider />
           <RevealOnScroll>
             <VerseSection />
           </RevealOnScroll>
-          <DiamondDivider />
+          <FloralDivider />
           <RevealOnScroll>
             <ScratchReveal />
           </RevealOnScroll>
-          <DiamondDivider />
+          <FloralDivider />
           <RevealOnScroll>
             <CountdownSection />
           </RevealOnScroll>
+          <FloralDivider />
           <RevealOnScroll>
             <VenueSection />
           </RevealOnScroll>
-          <DiamondDivider />
+          <FloralDivider />
           <RevealOnScroll>
             <RsvpForm />
           </RevealOnScroll>

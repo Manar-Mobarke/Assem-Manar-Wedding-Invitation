@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useState } from "react";
+
 function CornerOrnament({ className }: { className: string }) {
   return (
     <svg className={className} viewBox="0 0 64 64" fill="none" aria-hidden="true">
@@ -45,11 +47,43 @@ function FloralSpray({ mirrored = false }: { mirrored?: boolean }) {
   );
 }
 
+function Butterfly({ className, color = "#3F72AF" }: { className: string; color?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 32 28" fill="none" aria-hidden="true">
+      <g className="butterfly-wings">
+        <path
+          d="M16 13C13 6 4 3 3 9C2 14 9 16 15 15C10 17 5 21 8 24C11 27 15 21 16 16Z"
+          fill={color}
+          fillOpacity="0.32"
+          stroke={color}
+          strokeWidth="1"
+        />
+        <path
+          d="M16 13C19 6 28 3 29 9C30 14 23 16 17 15C22 17 27 21 24 24C21 27 17 21 16 16Z"
+          fill={color}
+          fillOpacity="0.32"
+          stroke={color}
+          strokeWidth="1"
+        />
+      </g>
+      <line x1="16" y1="9" x2="16" y2="21" stroke={color} strokeWidth="1.2" strokeLinecap="round" />
+      <path d="M16 9C14.5 6.5 13 6 12 6.5M16 9C17.5 6.5 19 6 20 6.5" stroke={color} strokeWidth="0.9" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 interface CoverSectionProps {
   onOpen: () => void;
 }
 
 export function CoverSection({ onOpen }: CoverSectionProps) {
+  const [windowOpen, setWindowOpen] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setWindowOpen(true), 220);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <section id="cover" className="relative z-10 h-[100dvh] w-full box-border p-3 sm:p-gutter-md flex flex-col overflow-hidden">
       <div className="relative flex-1 w-full min-h-0 min-w-0 border border-outline/50 rounded-lg p-gutter-xs flex flex-col">
@@ -76,12 +110,78 @@ export function CoverSection({ onOpen }: CoverSectionProps) {
             <div className="w-12 h-px bg-outline-variant mt-1" aria-hidden="true" />
           </div>
 
+          {/* Animated Arched Window + Emerging Bride & Groom + Fluttering Butterflies */}
           <div className="relative z-10 w-full min-h-0 flex-1 flex items-center justify-center py-1">
-            <img
-              src="/assets/couple.png"
-              alt="عاصم ومنار"
-              className="max-h-full w-auto max-w-[240px] sm:max-w-[260px] object-contain rounded-md mix-blend-multiply"
-            />
+            <div
+              className="relative h-full max-h-[280px] sm:max-h-[310px] aspect-[4/5] flex items-center justify-center"
+              style={{ perspective: "900px" }}
+            >
+              {/* Outer Arch Window Frame */}
+              <div className="relative w-full h-full rounded-t-full rounded-b-xl border border-outline-variant/80 bg-surface-card/35 overflow-hidden flex items-center justify-center p-2 shadow-inner">
+                {/* Couple emerging smoothly as window opens */}
+                <div
+                  className={`relative z-10 w-full h-full flex items-center justify-center transition-all duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] delay-300 ${
+                    windowOpen
+                      ? "opacity-100 scale-100 translate-y-0"
+                      : "opacity-0 scale-75 translate-y-5"
+                  }`}
+                >
+                  <img
+                    src="/assets/couple.png"
+                    alt="عاصم ومنار"
+                    className="couple-float max-h-full w-auto max-w-full object-contain rounded-md mix-blend-multiply"
+                  />
+                </div>
+
+                {/* Left Window Shutter */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 left-0 w-1/2 z-20 rounded-tl-full border-r border-outline/40 bg-gradient-to-br from-surface-card via-foil-light to-surface-card/95 transition-all duration-[1300ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  style={{
+                    transformOrigin: "left center",
+                    transform: windowOpen ? "rotateY(-108deg)" : "rotateY(0deg)",
+                    opacity: windowOpen ? 0 : 1,
+                  }}
+                >
+                  <div className="w-full h-full border border-outline-variant/60 rounded-tl-full m-1 flex items-center justify-end pr-2">
+                    <span className="w-1.5 h-5 rounded-full bg-outline/40" />
+                  </div>
+                </div>
+
+                {/* Right Window Shutter */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 right-0 w-1/2 z-20 rounded-tr-full border-l border-outline/40 bg-gradient-to-bl from-surface-card via-foil-light to-surface-card/95 transition-all duration-[1300ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  style={{
+                    transformOrigin: "right center",
+                    transform: windowOpen ? "rotateY(108deg)" : "rotateY(0deg)",
+                    opacity: windowOpen ? 0 : 1,
+                  }}
+                >
+                  <div className="w-full h-full border border-outline-variant/60 rounded-tr-full m-1 flex items-center justify-start pl-2">
+                    <span className="w-1.5 h-5 rounded-full bg-outline/40" />
+                  </div>
+                </div>
+              </div>
+
+              {/* Moving Butterflies */}
+              {windowOpen && (
+                <>
+                  <Butterfly
+                    color="#3F72AF"
+                    className="butterfly-path-a pointer-events-none absolute -top-2 right-1 w-7 h-7 z-30"
+                  />
+                  <Butterfly
+                    color="#8A9BB5"
+                    className="butterfly-path-b pointer-events-none absolute top-8 -left-2 w-6 h-6 z-30"
+                  />
+                  <Butterfly
+                    color="#3F72AF"
+                    className="butterfly-path-c pointer-events-none absolute bottom-10 -right-2 w-5 h-5 z-30"
+                  />
+                </>
+              )}
+            </div>
           </div>
 
           <div className="relative z-10 pb-1 shrink-0">
